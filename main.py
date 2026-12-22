@@ -34,4 +34,34 @@ if count == 0:
     )
     con.commit()
 
+print("Все записи:")
+rows = con.execute("SELECT * FROM gear ORDER BY id").fetchall()
+for row in rows:
+    print(row)
+
+print("Выбранная категория:")
+chosen_category = "Палатка"
+rows = con.execute(
+    "SELECT * FROM gear WHERE category = ?",
+    (chosen_category,)
+).fetchall()
+for row in rows:
+    print(row)
+
+print("Фильтр:")
+limit = 1000
+rows = con.execute(
+    "SELECT * FROM gear WHERE value > ?",
+    (limit,)
+).fetchall()
+for row in rows:
+    print(row)
+
+print("Сортировка:")
+rows = con.execute(
+    "SELECT * FROM gear ORDER BY value ASC, id ASC"
+).fetchall()
+for row in rows:
+    print(row)
+
 con.close()
