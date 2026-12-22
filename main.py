@@ -64,4 +64,28 @@ rows = con.execute(
 for row in rows:
     print(row)
 
+record_id = 3
+new_value = 920
+con.execute(
+    "UPDATE gear SET value = ? WHERE id = ?",
+    (new_value, record_id)
+)
+con.commit()
+print("После изменения:")
+print(con.execute(
+    "SELECT * FROM gear WHERE id = ?",
+    (record_id,)
+).fetchone())
+
+record_id = 9
+con.execute(
+    "DELETE FROM gear WHERE id = ?",
+    (record_id,)
+)
+con.commit()
+print("После удаления:")
+rows = con.execute("SELECT * FROM gear ORDER BY id").fetchall()
+for row in rows:
+    print(row)
+
 con.close()
